@@ -1,0 +1,11 @@
+[package]
+name = "todolist"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+sqlx = { version = "0.9.0", features = ["runtime-tokio", "postgres", "migrate"] }
+tokio = { version = "1.54.1", features = ["rt-multi-thread"] }
+axum = { version = "0.8.9", features = ["default"] }
+serde = { version = "1.0.229", features = ["default"] }
+log = "0.4.35"
