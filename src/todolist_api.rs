@@ -5,9 +5,9 @@ use std::process::exit;
 pub async fn create_router() {
 
     let todo_router = Router::new()
-        .route("/", get("ping"))
-        .route("/todo", post("add_todo").get("get_todo"))
-        .route("/todo/{id}", delete("remove_todo").patch("edit_todo").put("update_todo"));
+        .route("/", get(ping))
+        .route("/todo", post(add_todo).get(get_todo))
+        .route("/todo/{id}", delete(remove_todo).patch(edit_todo).put(update_todo));
 
     let webhook = match tokio::net::TcpListener::bind("127.0.0.1:8080").await {
         Ok(x) => x,
@@ -17,7 +17,6 @@ pub async fn create_router() {
         }
     };
 
-
     match axum::serve(webhook, todo_router).await {
         Ok(_) => {}
         Err(error) => {
@@ -26,3 +25,8 @@ pub async fn create_router() {
         }
     }
 }
+
+pub async fn ping() -> &'static str {
+    "Pong!"
+}
+
