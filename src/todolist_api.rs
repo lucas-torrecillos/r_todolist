@@ -30,3 +30,22 @@ pub async fn ping() -> &'static str {
     "Pong!"
 }
 
+pub async fn add_todo(){
+    todo!();
+}
+
+pub async fn get_todo(){
+    todo!();
+}
+
+pub async fn remove_todo(){
+    todo!();
+}
+
+pub async fn update_todo(){
+    todo!();
+}
+
+pub async fn edit_todo(){
+    todo!();
+}
