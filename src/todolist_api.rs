@@ -1,14 +1,13 @@
-use axum::{Json, Router};
-use axum::routing::{delete, get, post};
-use std::process::exit;
+use crate::todolist_entity::{CreateTodo, TodoList};
+use crate::todolist_service;
 use axum::extract::State;
 use axum::http::StatusCode;
+use axum::routing::{get, post};
+use axum::{Json, Router};
 use sqlx::PgPool;
-use crate::todolist_entity::TodoList;
-use crate::todolist_service;
+use std::process::exit;
 
 pub async fn create_router(database: PgPool) {
-
     let todo_router = Router::new()
         .route("/", get(ping))
         .route("/todo", post(add_todo).get(get_todos))
@@ -36,9 +35,7 @@ pub async fn ping() -> &'static str {
     "Pong!"
 }
 
-pub async fn get_todos(
-    State(database): State<PgPool>
-) -> Result<Json<Vec<TodoList>>, StatusCode> {
+pub async fn get_todos(State(database): State<PgPool>) -> Result<Json<Vec<TodoList>>, StatusCode> {
     match todolist_service::get_todos(&database).await {
         Ok(todos) => Ok(Json(todos)),
         Err(error) => {
@@ -48,22 +45,31 @@ pub async fn get_todos(
     }
 }
 
-pub async fn add_todo(){
+pub async fn add_todo(
+    State(database): State<PgPool>,
+    Json(todo): Json<CreateTodo>,
+) -> Result<(StatusCode, Json<TodoList>), StatusCode> {
+    match todolist_service::add_todo(&database, todo).await {
+        Ok(todo) => Ok((StatusCode::CREATED, Json(todo))),
+        Err(error) => {
+            eprintln!("Database error: {error}");
+            Err(StatusCode::INTERNAL_SERVER_ERROR)
+        }
+    }
+}
+
+pub async fn get_todo() {
     todo!();
 }
 
-pub async fn get_todo(){
+pub async fn remove_todo() {
     todo!();
 }
 
-pub async fn remove_todo(){
+pub async fn update_todo() {
     todo!();
 }
 
-pub async fn update_todo(){
-    todo!();
-}
-
-pub async fn edit_todo(){
+pub async fn edit_todo() {
     todo!();
 }

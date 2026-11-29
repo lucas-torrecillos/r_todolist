@@ -9,3 +9,9 @@ pub struct TodoList {
     pub done: bool,
     pub status: String,
 }
+
+#[derive(Debug, Deserialize)]
+pub struct CreateTodo {
+    pub title: String,
+    pub description: String,
+}

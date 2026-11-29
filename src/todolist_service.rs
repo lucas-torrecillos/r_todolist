@@ -1,9 +1,14 @@
-use sqlx::PgPool;
 use crate::todolist_database;
-use crate::todolist_entity::TodoList;
+use crate::todolist_entity::{CreateTodo, TodoList};
+use sqlx::PgPool;
 
-pub async fn get_todos(
-    database: &PgPool
-) -> Result<Vec<TodoList>, sqlx::Error> {
+pub async fn get_todos(database: &PgPool) -> Result<Vec<TodoList>, sqlx::Error> {
     todolist_database::get_todos(database).await
+}
+
+pub async fn add_todo(database: &PgPool, todo: CreateTodo) -> Result<TodoList, sqlx::Error> {
+    let done = false;
+    let status = String::from("pending");
+
+    todolist_database::add_todo(database, todo, done, status).await
 }

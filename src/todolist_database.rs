@@ -1,6 +1,6 @@
+use crate::todolist_entity::{CreateTodo, TodoList};
 use sqlx::PgPool;
 use std::env;
-use crate::todolist_entity::TodoList;
 
 pub async fn connect_database() -> Result<PgPool, sqlx::Error> {
     let database_url = env::var("DATABASE_URL").expect("DATABASE_URL must be set");
@@ -16,4 +16,23 @@ pub async fn get_todos(database: &PgPool) -> Result<Vec<TodoList>, sqlx::Error> 
     sqlx::query_as::<_, TodoList>("SELECT * FROM todos")
         .fetch_all(database)
         .await
+}
+
+pub async fn add_todo(
+    database: &PgPool,
+    todo: CreateTodo,
+    done: bool,
+    status: String,
+) -> Result<TodoList, sqlx::Error> {
+    sqlx::query_as::<_, TodoList>(
+        "INSERT INTO todos (title, description, done, status)
+         VALUES ($1, $2, $3, $4)
+         RETURNING *",
+    )
+    .bind(todo.title)
+    .bind(todo.description)
+    .bind(done)
+    .bind(status)
+    .fetch_one(database)
+    .await
 }
