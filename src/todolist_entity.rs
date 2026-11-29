@@ -23,3 +23,11 @@ pub struct UpdateTodo {
     pub done: bool,
     pub status: String,
 }
+
+#[derive(Debug, Deserialize)]
+pub struct EditTodo {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub done: Option<bool>,
+    pub status: Option<String>,
+}

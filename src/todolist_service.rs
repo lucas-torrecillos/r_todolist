@@ -1,5 +1,5 @@
 use crate::todolist_database;
-use crate::todolist_entity::{CreateTodo, TodoList, UpdateTodo};
+use crate::todolist_entity::{CreateTodo, EditTodo, TodoList, UpdateTodo};
 use sqlx::PgPool;
 
 pub async fn get_todos(database: &PgPool) -> Result<Vec<TodoList>, sqlx::Error> {
@@ -27,4 +27,12 @@ pub async fn update_todo(
     todo: UpdateTodo,
 ) -> Result<Option<TodoList>, sqlx::Error> {
     todolist_database::update_todo(database, id, todo).await
+}
+
+pub async fn edit_todo(
+    database: &PgPool,
+    id: i64,
+    todo: EditTodo,
+) -> Result<Option<TodoList>, sqlx::Error> {
+    todolist_database::edit_todo(database, id, todo).await
 }

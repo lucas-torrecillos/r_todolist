@@ -1,4 +1,4 @@
-use crate::todolist_entity::{CreateTodo, TodoList, UpdateTodo};
+use crate::todolist_entity::{CreateTodo, EditTodo, TodoList, UpdateTodo};
 use crate::todolist_service;
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
@@ -107,6 +107,17 @@ pub async fn update_todo(
     }
 }
 
-pub async fn edit_todo() {
-    todo!();
+pub async fn edit_todo(
+    State(database): State<PgPool>,
+    Path(id): Path<i64>,
+    Json(todo): Json<EditTodo>,
+) -> Result<Json<TodoList>, StatusCode> {
+    match todolist_service::edit_todo(&database, id, todo).await {
+        Ok(Some(todo)) => Ok(Json(todo)),
+        Ok(None) => Err(StatusCode::NOT_FOUND),
+        Err(error) => {
+            eprintln!("Database error: {error}");
+            Err(StatusCode::INTERNAL_SERVER_ERROR)
+        }
+    }
 }
