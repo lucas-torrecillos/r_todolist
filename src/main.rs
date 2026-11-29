@@ -24,5 +24,5 @@ async fn main() {
     println!("Database initialized");
 
     //Launching API REST and its webhook
-    create_router().await;
+    create_router(database).await;
 }

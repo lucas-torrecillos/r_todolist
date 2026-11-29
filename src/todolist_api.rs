@@ -1,7 +1,11 @@
-use axum::Router;
+use axum::{Json, Router};
 use axum::routing::{delete, get, post};
 use std::process::exit;
+use axum::extract::State;
+use axum::http::StatusCode;
 use sqlx::PgPool;
+use crate::todolist_entity::TodoList;
+use crate::todolist_service;
 
 pub async fn create_router(database: PgPool) {
 
@@ -32,8 +36,16 @@ pub async fn ping() -> &'static str {
     "Pong!"
 }
 
-pub async fn get_todos(){
-    todo!();
+pub async fn get_todos(
+    State(database): State<PgPool>
+) -> Result<Json<Vec<TodoList>>, StatusCode> {
+    match todolist_service::get_todos(&database).await {
+        Ok(todos) => Ok(Json(todos)),
+        Err(error) => {
+            eprintln!("Database error: {error}");
+            Err(StatusCode::INTERNAL_SERVER_ERROR)
+        }
+    }
 }
 
 pub async fn add_todo(){
