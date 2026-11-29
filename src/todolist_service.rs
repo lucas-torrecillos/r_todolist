@@ -16,3 +16,7 @@ pub async fn add_todo(database: &PgPool, todo: CreateTodo) -> Result<TodoList, s
 pub async fn get_todo(database: &PgPool, id: i64) -> Result<Option<TodoList>, sqlx::Error> {
     todolist_database::get_todo(database, id).await
 }
+
+pub async fn remove_todo(database: &PgPool, id: i64) -> Result<bool, sqlx::Error> {
+    todolist_database::remove_todo(database, id).await
+}

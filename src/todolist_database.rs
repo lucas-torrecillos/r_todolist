@@ -43,3 +43,12 @@ pub async fn get_todo(database: &PgPool, id: i64) -> Result<Option<TodoList>, sq
         .fetch_optional(database)
         .await
 }
+
+pub async fn remove_todo(database: &PgPool, id: i64) -> Result<bool, sqlx::Error> {
+    let result = sqlx::query("DELETE FROM todos WHERE id = $1")
+        .bind(id)
+        .execute(database)
+        .await?;
+
+    Ok(result.rows_affected() > 0)
+}
