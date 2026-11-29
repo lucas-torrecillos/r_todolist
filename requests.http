@@ -1,0 +1,56 @@
+### Ping server
+GET http://127.0.0.1:8080/
+
+### Get all todos
+GET http://127.0.0.1:8080/todo
+
+### Create a todo
+POST http://127.0.0.1:8080/todo
+Content-Type: application/json
+
+{
+  "title": "Learn Rust",
+  "description": "Develop a REST API"
+}
+
+### Get an existing todo
+GET http://127.0.0.1:8080/todo/1
+
+### Delete a todo
+DELETE http://127.0.0.1:8080/todo/1
+
+### Update a todo
+PUT http://127.0.0.1:8080/todo/1
+Content-Type: application/json
+
+{
+  "title": "Learn Rust",
+  "description": "Finish the REST API",
+  "done": true,
+  "status": "completed"
+}
+
+### Change the title
+PATCH http://127.0.0.1:8080/todo/1
+Content-Type: application/json
+
+{
+  "title": "Learn Rust API"
+}
+
+### Complete a todo
+PATCH http://127.0.0.1:8080/todo/1
+Content-Type: application/json
+
+{
+  "done": true,
+  "status": "completed"
+}
+
+### Change the description
+PATCH http://127.0.0.1:8080/todo/1
+Content-Type: application/json
+
+{
+  "description": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+}
