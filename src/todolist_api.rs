@@ -1,6 +1,6 @@
 use crate::todolist_entity::{CreateTodo, TodoList};
 use crate::todolist_service;
-use axum::extract::State;
+use axum::extract::{Path, State};
 use axum::http::StatusCode;
 use axum::routing::{get, post};
 use axum::{Json, Router};
@@ -58,8 +58,18 @@ pub async fn add_todo(
     }
 }
 
-pub async fn get_todo() {
-    todo!();
+pub async fn get_todo(
+    State(database): State<PgPool>,
+    Path(id): Path<i64>
+) -> Result<Json<TodoList>, StatusCode> {
+    match todolist_service::get_todo(&database, id).await {
+        Ok(Some(todo)) => Ok(Json(todo)),
+        Ok(None) => Err(StatusCode::NOT_FOUND),
+        Err(error) => {
+            eprintln!("Database error: {error}");
+            Err(StatusCode::INTERNAL_SERVER_ERROR)
+        }
+    }
 }
 
 pub async fn remove_todo() {

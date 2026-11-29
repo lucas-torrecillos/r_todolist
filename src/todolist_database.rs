@@ -36,3 +36,10 @@ pub async fn add_todo(
     .fetch_one(database)
     .await
 }
+
+pub async fn get_todo(database: &PgPool, id: i64) -> Result<Option<TodoList>, sqlx::Error> {
+    sqlx::query_as::<_, TodoList>("SELECT * FROM todos WHERE id = $1")
+        .bind(id)
+        .fetch_optional(database)
+        .await
+}
