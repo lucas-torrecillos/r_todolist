@@ -1,4 +1,4 @@
-use crate::todolist_entity::{CreateTodo, TodoList};
+use crate::todolist_entity::{CreateTodo, TodoList, UpdateTodo};
 use sqlx::PgPool;
 use std::env;
 
@@ -51,4 +51,27 @@ pub async fn remove_todo(database: &PgPool, id: i64) -> Result<bool, sqlx::Error
         .await?;
 
     Ok(result.rows_affected() > 0)
+}
+
+pub async fn update_todo(
+    database: &PgPool,
+    id: i64,
+    todo: UpdateTodo,
+) -> Result<Option<TodoList>, sqlx::Error> {
+    sqlx::query_as::<_, TodoList>(
+        "UPDATE todos
+         SET title = $1,
+             description = $2,
+             done = $3,
+             status = $4
+         WHERE id = $5
+         RETURNING *",
+    )
+    .bind(todo.title)
+    .bind(todo.description)
+    .bind(todo.done)
+    .bind(todo.status)
+    .bind(id)
+    .fetch_optional(database)
+    .await
 }
